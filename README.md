@@ -2,20 +2,62 @@
 
 Aplikasi manajemen inventori berbasis Laravel dengan antarmuka bahasa Indonesia.
 
-## 🚀 Cara Menjalankan Aplikasi
+## 🚀 Cara Menjalankan Aplikasi (Docker/Sail)
 
-### Menjalankan Server Development
+Aplikasi ini menggunakan environment **Laravel Sail** (Docker) untuk kemudahan development.
 
+### Prasyarat
+- Docker Desktop / Docker Engine sudah terinstall dan berjalan.
+
+### Langkah-langkah
+1. Masuk ke direktori project:
+    ```bash
+    cd inventory-app
+    ```
+2. Jalankan aplikasi menggunakan Sail:
+    ```bash
+    ./vendor/bin/sail up -d
+    ```
+3. Akses aplikasi di browser:
+    - **Aplikasi Utama**: [http://localhost](http://localhost)
+    - **Database Manager (phpMyAdmin)**: [http://localhost:8080](http://localhost:8080)
+
+### Detail Login Database
+Jika Anda perlu mengakses database secara manual atau via phpMyAdmin:
+- **Server**: `mysql`
+- **Username**: `sail`
+- **Password**: `password`
+- **Database**: `laravel`
+
+### Menghentikan Aplikasi
+Untuk mematikan container:
 ```bash
-cd /home/dika/web/inventory-app
-php artisan serve
+./vendor/bin/sail down
 ```
 
-Aplikasi akan berjalan di: **http://127.0.0.1:8000**
+---
 
-### Menghentikan Server
+## 💻 Cara Menjalankan Alternatif (Tanpa Docker)
 
-Tekan `Ctrl+C` di terminal tempat server berjalan.
+Jika Anda ingin menjalankan secara manual menggunakan PHP built-in server:
+
+1. Install dependensi:
+    ```bash
+    composer install
+    npm install && npm run build
+    ```
+2. Konfigurasi `.env` (sesuaikan database ke MySQL lokal atau SQLite).
+3. Jalankan migrasi:
+    ```bash
+    php artisan migrate
+    ```
+4. Jalankan server:
+    ```bash
+    php artisan serve
+    ```
+   Akses di [http://localhost:8000](http://localhost:8000)
+
+---
 
 ## 📋 Fitur Aplikasi
 
@@ -26,105 +68,22 @@ Tekan `Ctrl+C` di terminal tempat server berjalan.
 - ✅ **Edit Barang** - Mengubah data barang yang sudah ada
 - ✅ **Hapus Barang** - Menghapus data barang dengan konfirmasi
 
-## 🗂️ Struktur Data
-
-Setiap barang memiliki informasi:
-- **Kode Barang** - Kode unik untuk identifikasi (wajib)
-- **Nama Barang** - Nama lengkap barang (wajib)
-- **Kategori** - Kategori/jenis barang (wajib)
-- **Jumlah** - Stok barang dalam angka (wajib)
-- **Satuan** - Unit pengukuran (Pcs, Unit, Box, Kg, dll) (wajib)
-- **Harga** - Harga barang dalam Rupiah (wajib)
-- **Keterangan** - Deskripsi tambahan (opsional)
-
 ## 💻 Teknologi yang Digunakan
 
 - **Backend**: Laravel 12
-- **Database**: SQLite
+- **Database**: MySQL (via Docker)
 - **Frontend**: Bootstrap 5
-- **JavaScript**: SweetAlert2 untuk konfirmasi
-- **PHP**: 8.3.6
+- **Asset Bundler**: Vite (Tailwind CSS support)
 
-## 📊 Data Contoh
-
-Aplikasi sudah dilengkapi dengan 5 data contoh:
-1. Laptop ASUS ROG (Elektronik)
-2. Mouse Logitech MX Master (Elektronik)
-3. Kertas A4 (Alat Tulis)
-4. Meja Kantor (Furniture)
-5. Tinta Printer Epson (Elektronik)
-
-## 🎨 Tampilan
-
-Aplikasi menggunakan desain modern dengan:
-- Gradient warna ungu sebagai tema utama
-- Animasi smooth pada hover
-- Responsive design untuk semua ukuran layar
-- Badge berwarna untuk kode dan kategori
-- Format mata uang Rupiah otomatis
-
-## 📝 Panduan Penggunaan
-
-### Menambah Barang Baru
-1. Klik tombol **"Tambah Barang"**
-2. Isi semua field yang bertanda bintang (*)
-3. Pilih satuan dari dropdown
-4. Klik **"Simpan Data"**
-
-### Mencari Barang
-1. Ketik kata kunci di kotak pencarian
-2. Klik tombol **"Cari"**
-3. Untuk reset, klik tombol **"Reset"**
-
-### Mengedit Barang
-1. Klik ikon pensil (✏️) pada baris barang
-2. Ubah data yang diinginkan
-3. Klik **"Update Data"**
-
-### Menghapus Barang
-1. Klik ikon tempat sampah (🗑️) pada baris barang
-2. Konfirmasi penghapusan di dialog yang muncul
-3. Klik **"Ya, Hapus!"** untuk menghapus
-
-## 🔒 Validasi
-
-Aplikasi memiliki validasi untuk:
-- Kode barang harus unik (tidak boleh duplikat)
-- Semua field wajib harus diisi
-- Jumlah dan harga harus berupa angka
-- Tidak boleh ada nilai negatif
-
-## 📂 Lokasi File Penting
-
-- **Controller**: `app/Http/Controllers/BarangController.php`
-- **Model**: `app/Models/Barang.php`
-- **Views**: `resources/views/barang/`
-- **Routes**: `routes/web.php`
-- **Database**: `database/database.sqlite`
-
-## 🛠️ Perintah Artisan Berguna
+## 🛠️ Perintah Berguna (via Sail)
 
 ```bash
-# Melihat daftar route
-php artisan route:list
-
-# Menjalankan migration
-php artisan migrate
+# Menjalankan migrasi database
+./vendor/bin/sail artisan migrate
 
 # Membersihkan cache
-php artisan cache:clear
+./vendor/bin/sail artisan cache:clear
 
-# Melihat informasi aplikasi
-php artisan about
+# Masuk ke terminal container
+./vendor/bin/sail shell
 ```
-
-## 📞 Informasi Tambahan
-
-Aplikasi ini dibuat dengan Laravel dan menggunakan SQLite sebagai database, sehingga tidak memerlukan instalasi MySQL/PostgreSQL. Semua data tersimpan di file `database.sqlite`.
-
-Untuk pengembangan lebih lanjut, Anda dapat:
-- Menambahkan fitur export ke Excel/PDF
-- Menambahkan upload gambar barang
-- Membuat sistem notifikasi stok rendah
-- Menambahkan autentikasi user
-- Membuat laporan dan statistik
